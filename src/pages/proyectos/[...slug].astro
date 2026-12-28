@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { cifra } from "../../data/cifra";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Contact from "../../components/Contact.astro";
@@ -29,14 +30,6 @@ const { proyecto } = Astro.props;
 const { Content } = await render(proyecto);
 const d = proyecto.data;
 
-const accentVar = {
-  teal: "var(--teal)",
-  cobalt: "var(--cobalt)",
-  amber: "var(--amber)",
-  rose: "var(--rose)",
-  graphite: "var(--graphite)",
-} as const;
-
 const Diagrama = d.diagram ? diagramas[d.diagram] : null;
 
 const ficha = [
@@ -44,75 +37,34 @@ const ficha = [
   ["Rol", d.role],
   ["Periodo", d.period],
   ["Categoría", d.category],
-];
+].filter(([, v]) => v);
 ---
 <Layout
   title={`${d.title} | Johao Ignacio Bernal`}
   description={d.summary}
 >
   <Navbar />
-  <main style={`--accent:${accentVar[d.accent]}`}>
+  <main id="contenido">
     <article>
-      <header class="section pt-32">
-        <div class="container">
-          <a href="/#portfolio" class="inline-flex items-center gap-2 text-sm font-bold text-[var(--muted)] transition-colors hover:text-[var(--teal)]">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Volver a proyectos
-          </a>
-
-          <p class="section-kicker mt-8">{d.category}</p>
-          <h1 class="section-title font-display max-w-4xl font-black">{d.title}</h1>
-          <p class="section-copy text-lg leading-8 text-[var(--graphite)]">{d.tagline}</p>
-
-          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {ficha.map(([label, value]) => (
-              <div class="border-t-2 border-[var(--ink)] pt-3">
-                <span class="block text-xs font-extrabold uppercase tracking-[.14em] text-[var(--muted)]">{label}</span>
-                <span class="mt-1 block text-sm font-bold">{value}</span>
-              </div>
-            ))}
-          </div>
-
-          <div class="mt-8 flex flex-wrap gap-2">
-            {d.stack.map((tech) => <span class="chip">{tech}</span>)}
-          </div>
+      <header class="hero caso-hero">
+        <div class="wrap">
+          <a class="volver" href="/#proyectos">Volver a proyectos</a>
+          <h1>{d.title}</h1>
+          <p class="rol">{d.tagline}</p>
+          <dl class="ficha">{ficha.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+          <p class="stack">{d.stack.join(" · ")}</p>
         </div>
       </header>
-
-      <section class="border-y border-[var(--line)] bg-white py-12">
-        <div class="container grid gap-6 md:grid-cols-3">
-          {d.results.map((r) => (
-            <div class="metric" style="border-color:var(--accent)">
-              <strong>{r.value}</strong>
-              <span>{r.label}</span>
-            </div>
-          ))}
+      <section class="banda">
+        <div class="wrap">
+          <dl class="cifras tres-c">{d.results.map((r) => <div><dt>{cifra(r.value)}</dt><dd>{r.label}</dd></div>)}</dl>
         </div>
       </section>
-
       {Diagrama && (
-        <section class="section pb-0">
-          <div class="container">
-            <p class="section-kicker">Arquitectura</p>
-            <h2 class="font-display mt-3 mb-8 text-[clamp(1.7rem,3.2vw,2.4rem)] font-black leading-tight">
-              Cómo está armado
-            </h2>
-            <Diagrama />
-          </div>
-        </section>
+        <section class="banda suave"><div class="wrap"><h2 class="titulo">Cómo está armado</h2><Diagrama /></div></section>
       )}
-
-      <div class="section">
-        <div class="container">
-          <div class="case-prose">
-            <Content />
-          </div>
-        </div>
-      </div>
+      <div class="banda"><div class="wrap"><div class="case-prose"><Content /></div></div></div>
     </article>
-
     <Contact />
   </main>
 </Layout>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import { proyectosNuevos } from "../data/cv";
+import { cifra } from "../data/cifra";
+import { otrosProyectos } from "../data/otros-proyectos";
+const casos = (await getCollection("proyectos")).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="banda" id="proyectos">
+  <div class="wrap">
+    <h2 class="titulo">Proyectos</h2>
+    <p class="intro">Cinco casos contados completos: el problema real, la arquitectura y las decisiones que determinaron el resultado.</p>
+    <div class="casos">
+      {casos.map((c) => (
+        <a class="caso" href={`/proyectos/${c.id}/`}>
+          <div class="caso-n"><strong>{cifra(c.data.results[0].value)}</strong><span>{c.data.results[0].label}</span></div>
+          <div>
+            <h3>{c.data.title}</h3>
+            <p>{c.data.tagline}</p>
+            <p class="stack">{c.data.stack.slice(0, 6).join(" · ")}</p>
+          </div>
+          <span class="ver">Ver caso</span>
+        </a>
+      ))}
+    </div>
+    <div class="nuevos">
+      {proyectosNuevos.map((p) => (
+        <article><p class="tenue">{p.meta}</p><h3>{p.titulo}</h3><p>{p.texto}</p><p class="stack">{p.stack}</p></article>
+      ))}
+    </div>
+    <details class="mas otros">
+      <summary>Ver {otrosProyectos.length} proyectos más</summary>
+      <ul>{otrosProyectos.map((p) => <li><strong>{p.name}</strong><span>{cifra(p.result)}</span><span class="tenue">{p.stack}</span></li>)}</ul>
+    </details>
+  </div>
+</section>

@@ -4,8 +4,7 @@ tagline: "Un solo tablero para el ciclo completo de lead a contrato."
 category: "Producto · Full Stack"
 client: "Corporación inmobiliaria"
 role: "Project Manager y desarrollador full stack"
-period: "2025"
-summary: "CRM propio que ordena el ciclo comercial inmobiliario de punta a punta: captación, calificación, seguimiento y cierre, con trazabilidad por asesor y por unidad."
+summary: "CRM construido desde cero que ordena el ciclo comercial inmobiliario de punta a punta: captación, calificación, seguimiento y cierre, con trazabilidad por asesor y por unidad."
 stack: ["React", "Java", "Spring Boot", "PostgreSQL", "AWS", "REST API"]
 results:
   - value: "-35%"

@@ -1,0 +1,12 @@
+---
+import Puestos from "./Puestos.astro";
+import { experiencia, investigacion } from "../data/cv";
+---
+<section class="banda suave" id="experiencia">
+  <div class="wrap">
+    <h2 class="titulo">Experiencia</h2>
+    <Puestos items={experiencia} />
+    <h2 class="titulo sub" id="investigacion">Investigación</h2>
+    <Puestos items={investigacion} />
+  </div>
+</section>

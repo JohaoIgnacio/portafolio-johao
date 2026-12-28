@@ -1,0 +1,15 @@
+---
+import { habilidades, usoIA } from "../data/cv";
+---
+<section class="banda azul" id="ia">
+  <div class="wrap">
+    <h2 class="titulo">Cómo uso la IA en mi trabajo</h2>
+    <dl class="ia">{usoIA.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div>
+</section>
+<section class="banda" id="habilidades">
+  <div class="wrap">
+    <h2 class="titulo">Habilidades</h2>
+    <dl class="hab">{habilidades.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div>
+</section>

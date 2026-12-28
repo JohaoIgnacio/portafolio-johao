@@ -9,7 +9,7 @@ const proyectos = defineCollection({
     category: z.string(),
     client: z.string(),
     role: z.string(),
-    period: z.string(),
+    period: z.string().optional(),
     summary: z.string(),
     stack: z.array(z.string()),
     results: z.array(z.object({ value: z.string(), label: z.string() })),

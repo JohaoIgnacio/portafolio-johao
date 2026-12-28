@@ -1,0 +1,28 @@
+---
+import { educacion, certificaciones } from "../data/cv";
+---
+<section class="banda suave" id="formacion">
+  <div class="wrap">
+    <h2 class="titulo">Formación</h2>
+    <ul class="edu">{educacion.map(([t, i, f]) => <li><h3>{t}</h3><p>{i}</p><p class="fechas">{f}</p></li>)}</ul>
+    <div class="tres">
+      <div>
+        <h3>Certificaciones</h3>
+        <ul>{certificaciones.map(([t, e]) => <li>{t}{e && <span class="tenue">{e}</span>}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Reconocimientos y comunidad</h3>
+        <ul>
+          <li>1.er lugar, Hult Prize UTP 2026<span class="tenue">Startup de economía circular</span></li>
+          <li>Fondo semilla Reactiva Cultura<span class="tenue">USD 5 000, Embajada de EE. UU. en Perú</span></li>
+          <li>REDMUN Lambayeque<span class="tenue">5 talleres de educación tecnológica, más de 120 jóvenes</span></li>
+          <li>Make the Difference<span class="tenue">Innovación y aprendizaje creativo en centros juveniles</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fuera del código</h3>
+        <p>Ajedrez, lectura y surf: estrategia, curiosidad y aprender a estar cómodo en lo incómodo.</p>
+      </div>
+    </div>
+  </div>
+</section>

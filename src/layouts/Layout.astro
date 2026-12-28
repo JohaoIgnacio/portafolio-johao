@@ -9,9 +9,9 @@ interface Props {
 }
 
 const {
-  title = "Johao Ignacio Bernal | Jefe de TI, Odoo / ERP e Infraestructura",
-  description = "Jefe de TI e ingeniero de sistemas. Implementación y desarrollo de ERP sobre Odoo, infraestructura de servidores y redes, y automatización de procesos. Chiclayo, Perú.",
-  image = "/johao-profile.jpg",
+  title = "Johao Ignacio Bernal | Software Engineer Full Stack",
+  description = "Software Engineer Full Stack y Jefe de TI con 5 años de experiencia. Ruby on Rails, Java, Python, React, PostgreSQL, Docker y Kubernetes. Lima, Perú, y remoto LATAM.",
+  image = "/og.png",
 } = Astro.props;
 
 /**
@@ -29,25 +29,15 @@ const jsonLd = {
   email: `mailto:${perfil.email}`,
   telephone: perfil.telefono,
   ...(canonical ? { url: canonical } : {}),
-  image: ogImage,
+  image: Astro.site ? new URL("/johao-ignacio.jpg", Astro.site).href : "/johao-ignacio.jpg",
   sameAs: [perfil.linkedin, perfil.github],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Chiclayo",
-    addressRegion: "Lambayeque",
+    addressLocality: "Magdalena del Mar",
+    addressRegion: "Lima",
     addressCountry: "PE",
   },
-  knowsAbout: [
-    "Dirección de TI",
-    "Odoo",
-    "ERP",
-    "Python",
-    "PostgreSQL",
-    "Infraestructura de servidores",
-    "Redes MikroTik",
-    "Automatización de procesos",
-    "Gestión de proyectos",
-  ],
+  knowsAbout: ["Ruby on Rails", "Java", "Spring Boot", "Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "MySQL", "Docker", "Kubernetes", "CI/CD", "TDD", "Odoo", "Liderazgo técnico"],
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica del Perú" },
     { "@type": "CollegeOrUniversity", name: "Harvard University Division of Continuing Education" },
@@ -68,7 +58,7 @@ const jsonLd = {
     <meta name="author" content={perfil.nombre} />
     <meta
       name="keywords"
-      content="Johao Ignacio Bernal, jefe de TI, gerente de TI, consultor Odoo, desarrollador Odoo, implementacion ERP, infraestructura de servidores, MikroTik, automatizacion de procesos, Chiclayo, Peru"
+      content="Johao Ignacio Bernal, software engineer, full stack, Ruby on Rails, Java, Spring Boot, Python, FastAPI, React, PostgreSQL, Kubernetes, Odoo, jefe de TI, Lima, remoto LATAM"
     />
 
     <meta property="og:type" content="profile" />
@@ -78,52 +68,24 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`Retrato profesional de ${perfil.nombre}`} />
+    <meta property="og:image:alt" content={`${perfil.nombre}, ${perfil.titular}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#1c30c9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>
   <body>
-    <a href="#home" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <slot />
-    <script>
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      }, { threshold: 0.08 });
-
-      document.querySelectorAll(".section-reveal").forEach((el) => revealObserver.observe(el));
-
-      const nav = document.getElementById("navbar-inner");
-      window.addEventListener("scroll", () => {
-        nav?.classList.toggle("scrolled", window.scrollY > 12);
-      });
-
-      const links = document.querySelectorAll(".nav-link[data-section]");
-      const sections = document.querySelectorAll("section[id]");
-      const activeObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            const el = link as HTMLElement;
-            el.classList.toggle("active", el.dataset.section === entry.target.id);
-          });
-        });
-      }, { threshold: 0.35 });
-
-      sections.forEach((section) => activeObserver.observe(section));
-    </script>
   </body>
 </html>

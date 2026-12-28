@@ -20,19 +20,9 @@ export const otrosProyectos: OtroProyecto[] = [
     result: "Documentos y formularios procesados sin captura manual",
   },
   {
-    name: "Modelo de optimización de cadena de suministro",
-    stack: "Python, scikit-learn, pandas",
-    result: "-22% de costo logístico en simulación",
-  },
-  {
     name: "Pipeline de datos para investigación aplicada",
     stack: "Python, pandas, Power BI",
     result: "500+ puntos de datos y 3 informes técnicos de respaldo",
-  },
-  {
-    name: "Gestión de producción de compost orgánico",
-    stack: "Python, ML, PostgreSQL, pandas",
-    result: "+15% de eficiencia en el ciclo de compostaje (UTP)",
   },
   {
     name: "Plataforma educativa para ONG",

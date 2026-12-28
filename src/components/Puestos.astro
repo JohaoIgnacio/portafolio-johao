@@ -1,0 +1,25 @@
+---
+import type { Puesto } from "../data/cv";
+interface Props { items: Puesto[]; visibles?: number }
+const { items, visibles = 4 } = Astro.props;
+---
+{items.map((p) => (
+  <article class="puesto">
+    <header>
+      <p class="fechas">{p.fechas}</p>
+      <h3>{p.cargo}</h3>
+      <p>{p.empresa}</p>
+      <p class="tenue">{p.lugar}</p>
+    </header>
+    <div>
+      <dl class="puntos">{p.puntos.slice(0, visibles).map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      {p.puntos.length > visibles && (
+        <details class="mas">
+          <summary>Ver {p.puntos.length - visibles} logros más</summary>
+          <dl class="puntos">{p.puntos.slice(visibles).map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </details>
+      )}
+      {p.stack && <p class="stack">{p.stack.join(" · ")}</p>}
+    </div>
+  </article>
+))}

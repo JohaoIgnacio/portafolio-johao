@@ -1,0 +1,11 @@
+---
+import { cifras } from "../data/cv";
+---
+<section class="banda" id="perfil">
+  <div class="wrap">
+    <p class="lead">Ingeniero de software full stack que también planifica proyectos y lidera equipos. Trabajo con frameworks MVC orientados a objetos (Ruby on Rails, Spring Boot, Odoo), siempre con Git, Pull Requests y code reviews. Soy ambicioso, curioso y divertido: disfruto aprender, cuestionar lo establecido y estar cómodo en lo incómodo.</p>
+    <dl class="cifras">
+      {cifras.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}
+    </dl>
+  </div>
+</section>
