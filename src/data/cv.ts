@@ -10,7 +10,7 @@ export const antesAhora = [
 
 export const cifras = [
   ["5 años", "de experiencia profesional construyendo productos en producción"],
-  ["10 personas", "en el equipo de TI que formé y lidero, con code reviews y mentoría"],
+  ["10 personas", "en el equipo de TI que formé y lideré, con code reviews y mentoría"],
   ["−60 %", "en costos operativos y 0 errores de stock al integrar 3 sistemas"],
   ["50+ usuarios", "en un CRM hecho desde cero que acortó 35 % el ciclo lead-to-contract"],
 ];
@@ -28,29 +28,29 @@ export const experiencia: Puesto[] = [
   {
     empresa: "Condominios Villacasa · Zenova Medic · Advelocity",
     cargo: "Jefe de TI",
-    fechas: "May 2026 – Presente",
+    fechas: "May 2026 – Nov 2026",
     lugar: "Chiclayo, Perú",
     puntos: [
       ["Ownership end-to-end", "Rediseñé el CRM Odoo 19 Enterprise en producción, desde entender el problema con el área comercial hasta monitorear la solución: motor de SLA y reasignación automática, −91 % en el tiempo de respuesta a leads y cero días de operación detenida."],
       ["Simple y mantenible", "Rediseñé el modelo de etapas y consolidé 17 reglas de automatización en una. Implanté gobierno de datos (deduplicación, catálogos maestros, procesos programados verificados) y corregí defectos estructurales de permisos."],
       ["Datos e integraciones", "Construí cinco tableros ejecutivos y la atribución de campañas pagadas hasta el cierre de venta, consumiendo APIs REST (WhatsApp Business API) con Python, PostgreSQL y n8n."],
-      ["Liderazgo y code reviews", "Formé un equipo de 10 personas. Defino prioridades técnicas y estándares de código, trabajo con Git y Pull Requests, conduzco los code reviews y colaboro con las áreas de negocio de tres empresas."],
+      ["Liderazgo y code reviews", "Formé un equipo de 10 personas. Definí prioridades técnicas y estándares de código, trabajé con Git y Pull Requests, conduje los code reviews y colaboré con las áreas de negocio de tres empresas."],
     ],
     stack: ["Odoo 19 (Python)", "Ruby on Rails", "PostgreSQL", "MySQL", "APIs REST", "n8n", "Docker", "Kubernetes", "CI/CD"],
   },
   {
     empresa: "Mantaro Systems SAC",
     cargo: "Cofundador y Gerente de Proyectos",
-    fechas: "2022 – Presente",
+    fechas: "2022 – Nov 2026",
     lugar: "Chiclayo, Perú",
     puntos: [
-      ["Decisiones técnicas", "Lidero la arquitectura de solución y el equipo técnico en proyectos de ERP, datos e infraestructura para clientes públicos y privados, desde el alcance hasta el despliegue."],
-      ["Escalabilidad", "Diseñé una plataforma multicliente: cada cliente recibe su base de datos PostgreSQL, su servicio y su subdominio con TLS, aprovisionados de forma automática con Docker."],
+      ["Decisiones técnicas", "Lideré la arquitectura de solución y el equipo técnico en proyectos de ERP, datos e infraestructura para clientes públicos y privados, desde el alcance hasta el despliegue."],
+      ["Escalabilidad", "Diseñé una plataforma multicliente: cada cliente recibía su base de datos PostgreSQL, su servicio y su subdominio con TLS, aprovisionados de forma automática con Docker."],
       ["Eventos y APIs con TDD", "Programé un servicio en Python/FastAPI que procesa por webhooks los eventos de WhatsApp, Messenger, Instagram y Meta Lead Ads: registra cada conversación, califica al lead con un LLM con tool calling y lo crea en Odoo vía API. 17 pruebas automatizadas."],
       ["Módulo propio de Odoo 19", "Scoring de leads, API de alta y registro de mensajes, derivación a un humano con actividad asignada, pausa del bot y retención de datos con tareas programadas. 15 pruebas automatizadas."],
       ["Impacto en la operación", "Integré 3 sistemas desconectados (ventas, inventario y logística) en un panel único: la gestión manual diaria bajó de 6 horas a menos de 45 minutos, con −60 % en costos operativos y 0 errores de stock."],
       ["IA aplicada al producto", "Construí un ERP para licitaciones públicas que lee los términos de referencia con un LLM, prepara la cotización y da seguimiento por WhatsApp."],
-      ["Seguridad y operación", "Opero la infraestructura en Linux con Docker, proxy inverso con TLS, backups diarios automatizados y servidor de correo propio con SPF, DKIM y DMARC."],
+      ["Seguridad y operación", "Operé la infraestructura en Linux con Docker, proxy inverso con TLS, backups diarios automatizados y servidor de correo propio con SPF, DKIM y DMARC."],
       ["Financiamiento", "Obtuve el fondo semilla Reactiva Cultura (USD 5 000, Embajada de EE. UU. en Perú) y llevé a Fase 2 una propuesta de USD 150 000 en el Programa de Desarrollo de Ciudades (CDP)."],
     ],
     stack: ["Python (FastAPI)", "Odoo 19", "Ruby on Rails", "PostgreSQL", "MySQL", "Webhooks", "Docker", "Kubernetes", "CI/CD", "AWS", "LLM"],

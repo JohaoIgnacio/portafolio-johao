@@ -4,7 +4,7 @@ tagline: "Rediseñar la arquitectura de un sistema vivo, con la operación comer
 category: "Odoo · Automatización"
 client: "Condominios Villacasa y Zenova Medic"
 role: "Jefe de TI"
-period: "Jul 2026 - Presente"
+period: "Jul 2026 - Nov 2026"
 summary: "El ERP lo implantó originalmente un partner externo. Mi trabajo empezó después y es de otro tipo: auditar lo que había, rediseñar la arquitectura de automatización, construir la reportería ejecutiva y poner orden en los datos, todo sobre un sistema en producción."
 stack: ["Odoo 19 Enterprise", "Studio", "Python", "PostgreSQL", "n8n", "WhatsApp Business API", "Meta Ads", "Apps Script"]
 results:
